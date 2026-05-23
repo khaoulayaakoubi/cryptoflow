@@ -1,0 +1,13 @@
+# Binaires
+cryptoflow
+*.o
+
+# Fichiers de test
+testfile.bin
+testfile.bin.enc
+testfile_dec.bin
+*.enc
+*.dec
+
+# Benchmarks
+benchmark_results.csv
