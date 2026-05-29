@@ -6,9 +6,9 @@
 #include "sync.h"
 #include "ipc.h"
 
-/* ═══════════════════════════════════════════════
+/* ===============================================
  * SEMAPHORE WRAPPERS (System V)
- * ═══════════════════════════════════════════════ */
+ * =============================================== */
 
 /**
  * Union for semctl (required by some systems)
@@ -88,7 +88,7 @@ void sem_remove(int semid)
     }
 }
 
-/* ═══════════════════════════════════════════════
+/* ===============================================
  * DINING PHILOSOPHERS
  *
  * Implementation: Asymmetric solution to avoid deadlock
@@ -96,12 +96,7 @@ void sem_remove(int semid)
  * - Even philosophers pick right fork first
  * This breaks the circular wait condition.
  *
- * Analogy in CryptoFlow:
- * - Philosophers = Worker processes
- * - Forks = Shared memory segments (limited resources)
- * - Eating = Writing encrypted data to shared memory
- * - Thinking = Processing/encrypting data
- * ═══════════════════════════════════════════════ */
+ * =============================================== */
 
 void philosopher_run(int n_philosophers, int semid,
                      int philosopher_id,
@@ -157,19 +152,14 @@ void philosopher_run(int n_philosophers, int semid,
 void dining_philosophers_demo(int n_philosophers)
 {
     printf("\n");
-    printf("╔══════════════════════════════════════════════════════════╗\n");
-    printf("║         DINING PHILOSOPHERS - Synchronization Demo      ║\n");
-    printf("╠══════════════════════════════════════════════════════════╣\n");
-    printf("║  Philosophers : %-3d (Worker Processes)                  ║\n", n_philosophers);
-    printf("║  Forks        : %-3d (Shared Memory Segments)            ║\n", n_philosophers);
-    printf("║  Algorithm    : Asymmetric (deadlock-free)               ║\n");
-    printf("╚══════════════════════════════════════════════════════════╝\n");
+    printf("==========================================================\n");
+    printf("         DINING PHILOSOPHERS - Synchronization Demo      \n");
+    printf("==========================================================\n");
+    printf("  Philosophers : %-3d (Worker Processes)                  \n", n_philosophers);
+    printf("  Forks        : %-3d (Shared Memory Segments)            \n", n_philosophers);
+    printf("  Algorithm    : Asymmetric (deadlock-free)               \n");
+    printf("==========================================================\n");
     printf("\n");
-    printf("Analogy:\n");
-    printf("  Philosophers = Worker processes competing for resources\n");
-    printf("  Forks        = Shared memory segments (limited access)\n");
-    printf("  Eating       = Writing encrypted data to shared memory\n");
-    printf("  Thinking     = Processing/encrypting data chunks\n\n");
 
     /* Create semaphores for forks (one per philosopher) */
     key_t sem_key = ftok(".", 'P');
@@ -205,7 +195,7 @@ void dining_philosophers_demo(int n_philosophers)
     printf("\n[Dining Philosophers] All philosophers finished. No deadlock occurred!\n\n");
 }
 
-/* ═══════════════════════════════════════════════
+/* ===============================================
  * SLEEPING BARBER
  *
  * Implementation: Classic solution with 3 semaphores
@@ -213,12 +203,7 @@ void dining_philosophers_demo(int n_philosophers)
  * - customers: signals barber that a customer is waiting
  * - barber: signals customer that barber is ready
  *
- * Analogy in CryptoFlow:
- * - Barber   = Coordinator process (dispatches tasks)
- * - Customers = Encryption tasks (chunks to process)
- * - Chairs   = Worker process slots (limited concurrency)
- * - Haircut  = Processing a chunk (encryption task)
- * ═══════════════════════════════════════════════ */
+ * =============================================== */
 
 /* Shared memory structure for barber shop state */
 typedef struct {
@@ -314,19 +299,14 @@ void customer_run(int customer_id, int n_chairs, int semid, int shm_id)
 void sleeping_barber_demo(int n_chairs, int n_customers)
 {
     printf("\n");
-    printf("╔══════════════════════════════════════════════════════════╗\n");
-    printf("║          SLEEPING BARBER - Synchronization Demo         ║\n");
-    printf("╠══════════════════════════════════════════════════════════╣\n");
-    printf("║  Chairs    : %-3d (Worker Slots)                         ║\n", n_chairs);
-    printf("║  Customers : %-3d (Encryption Tasks)                     ║\n", n_customers);
-    printf("║  Barber    : 1   (Coordinator Process)                  ║\n");
-    printf("╚══════════════════════════════════════════════════════════╝\n");
+    printf("==========================================================\n");
+    printf("          SLEEPING BARBER - Synchronization Demo         \n");
+    printf("==========================================================\n");
+    printf("  Chairs    : %-3d (Worker Slots)                         \n", n_chairs);
+    printf("  Customers : %-3d (Encryption Tasks)                     \n", n_customers);
+    printf("  Barber    : 1   (Coordinator Process)                  \n");
+    printf("==========================================================\n");
     printf("\n");
-    printf("Analogy:\n");
-    printf("  Barber    = Coordinator process dispatching tasks\n");
-    printf("  Customers = Encryption tasks (file chunks)\n");
-    printf("  Chairs    = Worker process slots (limited concurrency)\n");
-    printf("  Haircut   = Processing an encryption task\n\n");
 
     /* Clean up any leftover barber IPC resources from a previous interrupted run */
     {

@@ -249,8 +249,8 @@ int coordinator_run(const config_t *cfg)
         }
     }
 
-    printf("\n[Recouvrement] Demonstration du mecanisme fork() + execvp() :\n");
-    printf("[Recouvrement] Le processus fils est remplace par md5sum via execvp()\n");
+    printf("\n[Recouvrement] fork() + execvp():\n");
+    printf("[Recouvrement] Appel execvp(md5sum)\n");
     printf("[Recouvrement] Appel de md5sum sur le fichier d'entree via fork() + execvp()...\n");
     {
         char md5_cmd[600];
@@ -262,25 +262,25 @@ int coordinator_run(const config_t *cfg)
         } else {
             printf("[Recouvrement] md5sum non disponible, verification via checksum interne\n");
         }
-        printf("[Recouvrement] Le fils a ete remplace par md5sum puis termine -> recouvrement reussi\n");
+        printf("[Recouvrement] Recouvrement reussi\n");
     }
 
     verify_integrity(cfg->input_file, cfg->output_file, cfg->key, key_len);
 
     printf("\n");
-    printf("╔══════════════════════════════════════════════════════════╗\n");
-    printf("║                    PIPELINE SUMMARY                     ║\n");
-    printf("╠══════════════════════════════════════════════════════════╣\n");
-    printf("║  Input file     : %-38s ║\n", cfg->input_file);
-    printf("║  Output file    : %-38s ║\n", cfg->output_file);
-    printf("║  File size      : %-36ld B  ║\n", file_size);
-    printf("║  Chunks         : %-38d ║\n", num_chunks);
-    printf("║  Processes      : %-38d ║\n", cfg->num_processes);
-    printf("║  Threads/worker : %-38d ║\n", cfg->num_threads);
-    printf("║  Total workers  : %-38d ║\n", cfg->num_processes * cfg->num_threads);
-    printf("║  Pipeline time  : %-34.2f ms  ║\n", pipeline_time);
-    printf("║  Worker time    : %-34.2f ms  ║\n", total_worker_time);
-    printf("╚══════════════════════════════════════════════════════════╝\n");
+    printf("==========================================================\n");
+    printf("                    PIPELINE SUMMARY                     \n");
+    printf("==========================================================\n");
+    printf("  Input file     : %-38s \n", cfg->input_file);
+    printf("  Output file    : %-38s \n", cfg->output_file);
+    printf("  File size      : %-36ld B  \n", file_size);
+    printf("  Chunks         : %-38d \n", num_chunks);
+    printf("  Processes      : %-38d \n", cfg->num_processes);
+    printf("  Threads/worker : %-38d \n", cfg->num_threads);
+    printf("  Total workers  : %-38d \n", cfg->num_processes * cfg->num_threads);
+    printf("  Pipeline time  : %-34.2f ms  \n", pipeline_time);
+    printf("  Worker time    : %-34.2f ms  \n", total_worker_time);
+    printf("==========================================================\n");
 
     printf("\n[Coordinator] Cleaning up IPC resources...\n");
     shm_detach(shm_data);

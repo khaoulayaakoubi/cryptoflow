@@ -5,9 +5,9 @@
 #include "config.h"
 
 void print_usage(const char *prog_name) {
-    printf("╔══════════════════════════════════════════════════════════╗\n");
-    printf("║         CryptoFlow - Parallel Encryption Pipeline       ║\n");
-    printf("╚══════════════════════════════════════════════════════════╝\n");
+    printf("==========================================================\n");
+    printf("         CryptoFlow - Parallel Encryption Pipeline       \n");
+    printf("==========================================================\n");
     printf("\n");
     printf("Usage: %s [OPTIONS] -i <input_file>\n\n", prog_name);
     printf("Options:\n");
@@ -139,19 +139,19 @@ void parse_args(int argc, char *argv[], config_t *cfg) {
 
 void print_config(const config_t *cfg) {
     printf("\n");
-    printf("╔══════════════════════════════════════════════════════════╗\n");
-    printf("║              CryptoFlow - Configuration                 ║\n");
-    printf("╠══════════════════════════════════════════════════════════╣\n");
-    printf("║  Input file     : %-38s ║\n", cfg->input_file);
-    printf("║  Output file    : %-38s ║\n", cfg->output_file);
-    printf("║  Operation      : %-38s ║\n",
+    printf("==========================================================\n");
+    printf("              CryptoFlow - Configuration                 \n");
+    printf("==========================================================\n");
+    printf("  Input file     : %-38s \n", cfg->input_file);
+    printf("  Output file    : %-38s \n", cfg->output_file);
+    printf("  Operation      : %-38s \n",
            cfg->operation == 0 ? "Encrypt" :
            cfg->operation == 1 ? "Decrypt" : "Benchmark");
-    printf("║  Key            : %-38s ║\n", cfg->key);
-    printf("║  Processes      : %-38d ║\n", cfg->num_processes);
-    printf("║  Threads/worker : %-38d ║\n", cfg->num_threads);
-    printf("║  Chunk size     : %-36d KB ║\n", cfg->chunk_size / 1024);
-    printf("║  Total workers  : %-38d ║\n", cfg->num_processes * cfg->num_threads);
-    printf("╚══════════════════════════════════════════════════════════╝\n");
+    printf("  Key            : %-38s \n", cfg->key);
+    printf("  Processes      : %-38d \n", cfg->num_processes);
+    printf("  Threads/worker : %-38d \n", cfg->num_threads);
+    printf("  Chunk size     : %-36d KB \n", cfg->chunk_size / 1024);
+    printf("  Total workers  : %-38d \n", cfg->num_processes * cfg->num_threads);
+    printf("==========================================================\n");
     printf("\n");
 }
